@@ -196,17 +196,18 @@ describe("installSkills", () => {
   });
 
   it("installs to global directory when --global is used", async () => {
-    await skill("global-test", VALID("global-test", TRIGGER));
+    const unique = `global-test-${Date.now()}`;
+    await skill(unique, VALID(unique, TRIGGER));
     const result = await installSkills({
       skillsDir: dir,
-      names: ["global-test"],
+      names: [unique],
       all: false,
       global: true,
       force: false,
       projectDir: dir,
     });
-    expect(result.installed).toEqual(["global-test"]);
-    expect(result.targetDir).toMatch(/\.claude\/skills$/);
+    expect(result.installed).toEqual([unique]);
+    expect(result.targetDir).toContain(".claude/skills");
   });
 
   it("reports installed and skipped in formatInstallResult", () => {

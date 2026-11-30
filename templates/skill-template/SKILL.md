@@ -1,9 +1,9 @@
 ---
-name: skill-template
+name: skill-name
 description: "Use when creating a new agent skill with a SKILL.md, examples/, and optional scripts."
 ---
 
-# Skill Template
+# Skill Title
 
 A template folder for new skills. Copy this folder and rename it.
 
